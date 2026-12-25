@@ -1,6 +1,6 @@
 {
-  "name": "PGN Puzzle Trainer",
-  "short_name": "Puzzles",
+  "name": "Chess Chess",
+  "short_name": "Chess Chess",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -241,7 +241,7 @@
     new Promise((res) => {
       let held = false;
       navigator.locks
-        .request('pgn-puzzle-trainer', steal ? { steal: true } : { ifAvailable: true }, (lock) => {
+        .request('chess-chess', steal ? { steal: true } : { ifAvailable: true }, (lock) => {
           held = !!lock;
           res(held);
           if (held) return new Promise(() => {});
@@ -3393,10 +3393,10 @@
     LID = 0,
     rdb = null;
   const LMEM = new Map();
-  const dbn = (id) => 'pgn-puzzles-cg' + (id ? '-' + id : '');
+  const dbn = (id) => 'chess-chess' + (id ? '-' + id : '');
   async function openReg() {
     try {
-      const r = indexedDB.open('pgn-libs', 1);
+      const r = indexedDB.open('chess-chess-libs', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('meta', { keyPath: 'id' });
       rdb = await rq(r);
       const x = await rq(rdb.transaction('meta').objectStore('meta').get('libs'));
@@ -3658,24 +3658,20 @@
         d.close();
       }
       const text = JSON.stringify({
-          app: 'pgn-puzzle-trainer',
+          app: 'chess-chess',
           version: 1,
           libs: LIBS,
           active: LID,
           data,
         }),
-        name = `puzzle-trainer-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
-      if (dl) await dl.save({ filename: name, data: text });
-      else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-        a.download = name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-      }
+        name = `chess-chess-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
       say('Backup created.', 'ok');
     } catch (e) {
       say(`Export did not finish: ${(e && e.message) || 'cancelled'}.`, 'bad');
@@ -3693,7 +3689,7 @@
     }
     const ok =
       b &&
-      b.app === 'pgn-puzzle-trainer' &&
+      b.app === 'chess-chess' &&
       b.version === 1 &&
       Array.isArray(b.libs) &&
       b.libs.length &&
@@ -3705,7 +3701,7 @@
           b.data[l.id] &&
           STORES.every((n) => Array.isArray(b.data[l.id][n])),
       );
-    if (!ok) return say(`“${f.name}” is not a puzzle trainer backup. Nothing was changed.`, 'bad');
+    if (!ok) return say(`“${f.name}” is not a Chess Chess backup. Nothing was changed.`, 'bad');
     /* write into new databases first, so a failure leaves the current data untouched */
     const base = Date.now(),
       taken = new Set(replace ? [] : LIBS.map((l) => l.name));
@@ -3914,7 +3910,7 @@
       d.style.display = 'none';
     };
     d.cancel = close;
-    box.append(el('b', 'How to use the puzzle trainer'), ul);
+    box.append(el('b', 'How to use Chess Chess'), ul);
     mkb(box, 'Got it', close);
     box.lastChild.className = 'p';
     d.textContent = '';

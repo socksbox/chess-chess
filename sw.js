@@ -1,5 +1,5 @@
 /* Keeps a copy of the site so it opens without a connection. Online, the newest files are used. */
-const CACHE = 'pgn-puzzle-trainer';
+const CACHE = 'chess-chess';
 const FILES = [
   './',
   'index.html',

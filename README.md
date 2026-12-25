@@ -1,11 +1,11 @@
-# PGN Puzzle Trainer
+# Chess Chess
 
 Solve chess puzzles from PGN files. Build sets and repeat them to improve your pattern recognition.
 
 ![Screenshot](icons/home.png)
 
 ## Use it
-- Online: [PGN Puzzle Trainer](https://socksbox.github.io/PGN-Puzzle-Trainer/)
+- Online: [Chess Chess](https://socksbox.github.io/Chess-Chess/)
 - On your computer: download the repository, unzip it, then open `index.html` in a browser.
 
 ## Features
