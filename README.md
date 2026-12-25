@@ -5,7 +5,7 @@ Solve chess puzzles from PGN files. Build sets and repeat them to improve your p
 ![Screenshot](icons/home.png)
 
 ## Use it
-- Online: open the GitHub Pages link once, then it also works without internet. You can install it from the browser menu.
+- Online: [PGN Puzzle Trainer](https://socksbox.github.io/PGN-Puzzle-Trainer/)
 - On your computer: download the repository, unzip it, then open `index.html` in a browser.
 
 ## Features
