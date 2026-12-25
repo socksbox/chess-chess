@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PGN Puzzle Trainer</title>
+<meta name="claude:search" content="A chess puzzle trainer like Lichess puzzles. Load a PGN file of positions and solutions, then solve them on an interactive board, grouped by chapter, with hints and solutions. Named sets track timed sessions and accuracy, and repeat the same puzzles in numbered cycles. Each PGN is kept as its own library. Data is saved in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#56783a">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="bar"><span class="brand">PGN Puzzle Trainer</span><span id="barset" style="display:none"></span><span class="sp"></span>
+<span id="tally"><span id="pos"></span>Solved <b id="sS">0</b><span class="gap"></span>Failed <b id="sF">0</b><span class="gap"></span>Accuracy <b id="sA">–</b><span class="left"><span class="gap"></span>Done <b id="sR">0</b></span></span><button id="zpause" style="display:none">Pause</button><button id="zend">End session</button><button id="zexit">Exit zen</button><button id="zset2" title="Zen mode settings" aria-label="Zen mode settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="pointer-events:none"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button><b id="timer"></b><button type="button" id="muteb"></button></header>
+<main>
+<div id="left"><div class="side" id="stop"></div><div class="bw"><div id="board"></div><div id="promo"></div><div id="grip" role="slider" tabindex="0" aria-label="Board size" aria-valuemin="50" aria-valuemax="100" title="Drag to resize the board. Double-click to reset."><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 18L18 8M13 19L19 13"/></svg></div><div id="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4 8-8.5"/></svg></div><div id="xmark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></div></div><div class="side" id="sbot"></div></div>
+<aside id="play" class="panel">
+ <section><div id="pstat"></div><div id="warn" role="status"></div><div id="info"></div><div id="msg" aria-live="polite"></div></section>
+ <section class="grow"><h2>Comments <span id="clab"></span></h2><p id="note"></p><button id="introbtn" style="display:none">Show Intro Note</button><div id="steps" class="row" style="display:none"><button id="stepb" title="Back a move" aria-label="Back a move">◀</button><button id="stepf" title="Forward a move" aria-label="Forward a move">▶</button></div></section>
+ <section id="navrow"><button id="hintb" title="Shortcut: H">Hint</button><button id="solb" title="Shortcut: J">Solution</button><button id="prevp" title="Shortcut: P">◀ Previous</button><button id="nextp" title="Shortcut: N">Next ▶</button><button id="jumpb" class="p" title="Go to the first unattempted puzzle. Shortcut: Space (in cycle 1 of a set, Space works as Next)">To solve</button><label style="grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="checkbox" id="autob"> Automatically go to the next puzzle</label><label style="grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer"><input type="checkbox" id="matb"> Show material imbalance</label><div style="grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;gap:8px;font-size:14px"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="zenb"> Zen mode</label><button id="zset" title="Zen mode settings" aria-label="Zen mode settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="pointer-events:none"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div></section>
+</aside>
+<aside id="setup" class="panel">
+ <section><h2>Library <button id="load" title="New library from PGN" aria-label="New library from PGN"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:middle;pointer-events:none"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="bmore" title="Backup options" aria-label="Backup options" aria-expanded="false">⋯</button></h2><div class="row" id="bmenu" style="display:none;margin:0 0 8px"><button type="button" id="bexp">Export backup</button><button type="button" id="bimp">Import backup</button></div><div class="stack"><details id="lib" class="dd"><summary id="libcur"></summary><div id="liblist" class="ddl"></div></details><input type="file" id="bfile" accept=".json,application/json" hidden></div></section>
+ <section id="puzsec"><h2>Puzzles</h2><div class="stack"><select id="chap"></select><select id="sub" style="display:none"></select><select id="mode"><option value="seq">Sequential</option><option value="random">Random unsolved</option><option value="failed">Review failed</option></select></div></section>
+ <section><h2>Session</h2><div class="row"><button id="ssess" class="p">Start session</button><button id="psess" style="display:none">Pause</button><button id="esess" style="display:none">End session</button><button id="ttog" style="display:none">Hide timer</button></div></section>
+ <section id="cycsec"><h2>Cycles</h2><div id="slist" class="stack"></div><div id="sessdet"></div></section>
+ <section class="grow"><h2>Set <button id="cset" title="Create new set" aria-label="Create new set"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:middle;pointer-events:none"><path d="M12 5v14M5 12h14"/></svg></button></h2><div class="stack"><details id="set" class="dd"><summary id="setcur"></summary><div id="setlist" class="ddl"></div></details></div><div class="row"><button id="ncyc" class="p" style="display:none">Start cycle 2</button><button id="eset" style="display:none">End set</button></div><details id="stot"><summary>Set total</summary><div id="sdet"></div></details></section>
+ <section><div class="row"><button id="rp">Reset progress of cycle</button></div><input type="file" id="file" accept=".pgn,.txt" hidden><div id="prog"><div class="t"><div id="fill"></div></div><small id="ptxt"></small></div></section>
+</aside>
+</main>
+<div id="paused" role="dialog" aria-modal="true" aria-label="Session paused"><div class="card"><b>Session paused</b><p>The timer and puzzle clock are stopped.</p><button id="presume" class="p">Resume</button> <button id="pend">End session</button></div></div>
+<div id="dlg"></div>
+<script src="js/vendor/chess-libs.js"></script>
+<script src="js/pieces.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/app.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
