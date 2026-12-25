@@ -5,7 +5,7 @@ Solve chess puzzles from PGN files. Build sets and repeat them to improve your p
 ![Screenshot](icons/home.png)
 
 ## Use it
-- Online: [Chess Chess](https://socksbox.github.io/Chess-Chess/)
+- Online: [Chess Chess](https://socksbox.github.io/chess-chess/)
 - On your computer: download the repository, unzip it, then open `index.html` in a browser.
 
 ## Features
