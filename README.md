@@ -12,7 +12,19 @@ Solve chess puzzles from PGN files. Build sets and repeat them to improve your p
 - **Sets and cycles.** Repeat the same puzzles to build pattern recognition, with timed sessions.
 - **Progress you can compare.** Accuracy, time per puzzle, repeat mistakes, biggest improvements and declineswith timed License
 
-| ![Compare cycles 1](icons/compare1.png) | ![Compare cycles 2](icons/compare2.png) |
+<table>
+  <tr>
+    <td align="center">
+      <img src="icons/compare1.png" width="300"><br>
+      <em>Comparison of cycles</em>
+    </td>
+    <td align="center">
+      <img src="icons/compare2.png" width="300"><br>
+      <em>Detailed comparison of cycles, with data about each puzzle</em>
+    </td>
+  </tr>
+</table>
+
 
 
 ## License
