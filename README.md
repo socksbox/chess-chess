@@ -10,7 +10,7 @@ Solve chess puzzles from PGN files. Build sets and repeat them to improve your p
 
 ## Features
 - **Sets and cycles.** Repeat the same puzzles to build pattern recognition, with timed sessions.
-- **Progress you can compare.** Accuracy, time per puzzle, repeat mistakes, biggest improvements and declineswith timed License
+- **Progress you can track.** Accuracy, time per puzzle, repeat mistakes, session times, cycle times, cycle comparisons, etc.
 
 <table>
   <tr>
